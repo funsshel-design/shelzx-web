@@ -1,0 +1,5751 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <!-- ==========================================================
+       GOOGLE ANALYTICS
+  =========================================================== -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2D86N0FS7L"></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-2D86N0FS7L");
+  </script>
+
+
+  <!-- ==========================================================
+       META
+  =========================================================== -->
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Personal Portfolio Michelle - Student, Runner, Futsal Enthusiast dan Network Learner."
+  >
+
+  <meta
+    name="theme-color"
+    content="#080b12"
+  >
+
+  <title>Michelle | Personal Portfolio</title>
+
+
+  <!-- ==========================================================
+       GOOGLE FONT
+  =========================================================== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- ==========================================================
+       FONT AWESOME
+  =========================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+
+  <style>
+
+    /* ==========================================================
+       ROOT
+    =========================================================== */
+
+    :root {
+
+      --bg: #080b12;
+      --bg-secondary: #0c111c;
+
+      --bg-card: rgba(255,255,255,0.045);
+      --bg-card-hover: rgba(255,255,255,0.075);
+
+      --border: rgba(255,255,255,0.09);
+      --border-hover: rgba(255,177,0,0.48);
+
+      --text: #f5f7fb;
+      --muted: #929bad;
+
+      --accent: #ffb100;
+      --accent-light: #ffd86b;
+      --accent2: #ff6238;
+
+      --cyan: #42d9ff;
+      --blue: #4f8cff;
+      --green: #34d399;
+
+      --radius: 24px;
+      --navbar-height: 76px;
+
+      --shadow:
+        0 30px 80px rgba(0,0,0,0.38);
+
+    }
+
+
+    /* ==========================================================
+       RESET
+    =========================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+
+    body {
+
+      font-family: "Inter", sans-serif;
+
+      background:
+
+        radial-gradient(
+          circle at 10% 10%,
+          rgba(255,177,0,0.12),
+          transparent 25%
+        ),
+
+        radial-gradient(
+          circle at 90% 25%,
+          rgba(66,217,255,0.07),
+          transparent 24%
+        ),
+
+        radial-gradient(
+          circle at 50% 100%,
+          rgba(255,98,56,0.06),
+          transparent 30%
+        ),
+
+        var(--bg);
+
+      color: var(--text);
+
+      min-height: 100vh;
+
+      overflow-x: hidden;
+
+    }
+
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+
+    ::selection {
+      background: var(--accent);
+      color: #080b12;
+    }
+
+
+    a {
+      color: inherit;
+    }
+
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+
+    button {
+      font-family: inherit;
+    }
+
+
+    /* ==========================================================
+       SCROLLBAR
+    =========================================================== */
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+
+    ::-webkit-scrollbar-track {
+      background: #080b12;
+    }
+
+
+    ::-webkit-scrollbar-thumb {
+
+      background:
+        linear-gradient(
+          var(--accent),
+          var(--accent2)
+        );
+
+      border-radius: 50px;
+
+    }
+
+
+    /* ==========================================================
+       SCROLL PROGRESS
+    =========================================================== */
+
+    .scroll-progress {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 0%;
+      height: 3px;
+
+      z-index: 10000;
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent2),
+          var(--cyan)
+        );
+
+      box-shadow:
+        0 0 15px rgba(255,177,0,0.7);
+
+    }
+
+
+    /* ==========================================================
+       BACKGROUND ORBS
+    =========================================================== */
+
+    .orb {
+
+      position: fixed;
+
+      width: 320px;
+      height: 320px;
+
+      border-radius: 50%;
+
+      filter: blur(110px);
+
+      opacity: 0.12;
+
+      pointer-events: none;
+
+      z-index: -3;
+
+    }
+
+
+    .orb.one {
+
+      background: var(--accent);
+
+      top: 10%;
+      left: -120px;
+
+      animation:
+        floatingOrb 10s ease-in-out infinite;
+
+    }
+
+
+    .orb.two {
+
+      background: var(--accent2);
+
+      right: -120px;
+      top: 52%;
+
+      animation:
+        floatingOrb 12s ease-in-out infinite reverse;
+
+    }
+
+
+    .orb.three {
+
+      background: var(--cyan);
+
+      width: 220px;
+      height: 220px;
+
+      bottom: -50px;
+      left: 40%;
+
+      opacity: 0.08;
+
+      animation:
+        floatingOrb 14s ease-in-out infinite;
+
+    }
+
+
+    @keyframes floatingOrb {
+
+      0%,
+      100% {
+        transform: translate(0,0);
+      }
+
+      50% {
+        transform: translate(40px,-50px);
+      }
+
+    }
+
+
+    /* ==========================================================
+       CURSOR GLOW
+    =========================================================== */
+
+    .cursor-glow {
+
+      position: fixed;
+
+      width: 350px;
+      height: 350px;
+
+      border-radius: 50%;
+
+      pointer-events: none;
+
+      transform:
+        translate(-50%,-50%);
+
+      z-index: -1;
+
+      opacity: 0.06;
+
+      background:
+        radial-gradient(
+          circle,
+          var(--accent),
+          transparent 65%
+        );
+
+    }
+
+
+    /* ==========================================================
+       WEATHER SYSTEM
+    =========================================================== */
+
+    #weather-effects {
+
+      position: fixed;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      z-index: 9998;
+
+      overflow: hidden;
+
+    }
+
+
+    /* ==========================================================
+       RAIN
+    =========================================================== */
+
+    #rain-container {
+
+      position: absolute;
+
+      inset: 0;
+
+      overflow: hidden;
+
+    }
+
+
+    .raindrop {
+
+      position: absolute;
+
+      top: -40px;
+
+      width: 1.5px;
+
+      height: 25px;
+
+      border-radius: 100%;
+
+      background:
+        linear-gradient(
+          to bottom,
+          transparent,
+          rgba(175,220,255,0.75)
+        );
+
+      filter: blur(0.2px);
+
+      animation:
+        rainFall linear infinite;
+
+    }
+
+
+    @keyframes rainFall {
+
+      0% {
+
+        transform:
+          translate3d(0,-40px,0)
+          rotate(12deg);
+
+        opacity: 0;
+
+      }
+
+      10% {
+        opacity: 0.75;
+      }
+
+      90% {
+        opacity: 0.55;
+      }
+
+      100% {
+
+        transform:
+          translate3d(-90px,110vh,0)
+          rotate(12deg);
+
+        opacity: 0;
+
+      }
+
+    }
+
+
+    /* ==========================================================
+       RAIN SPLASH
+    =========================================================== */
+
+    .rain-splash {
+
+      position: absolute;
+
+      width: 8px;
+      height: 3px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(150,210,255,0.25);
+
+      animation:
+        splash 0.8s linear infinite;
+
+    }
+
+
+    @keyframes splash {
+
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      50% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+
+    }
+
+
+    /* ==========================================================
+       FALLING LEAVES
+    =========================================================== */
+
+    #leaf-container {
+
+      position: absolute;
+
+      inset: 0;
+
+      overflow: hidden;
+
+    }
+
+
+    .leaf {
+
+      position: absolute;
+
+      top: -50px;
+
+      width: 14px;
+      height: 20px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #e2aa3b,
+          #8a4d1e
+        );
+
+      border-radius:
+        100% 0 100% 0;
+
+      opacity: 0.7;
+
+      filter:
+        drop-shadow(
+          0 0 5px
+          rgba(255,177,0,0.12)
+        );
+
+      animation:
+        leafFall linear infinite;
+
+    }
+
+
+    .leaf::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 1px;
+      height: 18px;
+
+      left: 50%;
+      top: 1px;
+
+      background:
+        rgba(255,255,255,0.25);
+
+      transform:
+        rotate(25deg);
+
+    }
+
+
+    @keyframes leafFall {
+
+      0% {
+
+        transform:
+          translate3d(0,-50px,0)
+          rotate(0deg)
+          scale(0.7);
+
+        opacity: 0;
+
+      }
+
+      10% {
+        opacity: 0.8;
+      }
+
+      25% {
+
+        transform:
+          translate3d(80px,25vh,0)
+          rotate(120deg)
+          scale(0.9);
+
+      }
+
+      50% {
+
+        transform:
+          translate3d(-65px,50vh,0)
+          rotate(240deg)
+          scale(1);
+
+      }
+
+      75% {
+
+        transform:
+          translate3d(90px,75vh,0)
+          rotate(340deg)
+          scale(0.85);
+
+      }
+
+      100% {
+
+        transform:
+          translate3d(-80px,110vh,0)
+          rotate(500deg)
+          scale(0.7);
+
+        opacity: 0;
+
+      }
+
+    }
+
+
+    /* ==========================================================
+       LIGHTNING
+    =========================================================== */
+
+    #lightning-flash {
+
+      position: fixed;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      opacity: 0;
+
+      background:
+
+        radial-gradient(
+          circle at 50% 15%,
+          rgba(220,245,255,0.9),
+          rgba(150,200,255,0.15) 35%,
+          transparent 70%
+        );
+
+    }
+
+
+    #lightning-flash.active {
+
+      animation:
+        lightningFlash 0.6s ease-out;
+
+    }
+
+
+    @keyframes lightningFlash {
+
+      0% {
+        opacity: 0;
+      }
+
+      7% {
+        opacity: 0.85;
+      }
+
+      12% {
+        opacity: 0.05;
+      }
+
+      19% {
+        opacity: 0.7;
+      }
+
+      28% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+      }
+
+    }
+
+
+    /* ==========================================================
+       NAVBAR
+    =========================================================== */
+
+    nav {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: var(--navbar-height);
+
+      padding:
+        0 7%;
+
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      z-index: 1000;
+
+      backdrop-filter:
+        blur(20px);
+
+      -webkit-backdrop-filter:
+        blur(20px);
+
+      background:
+        rgba(8,11,18,0.55);
+
+      border-bottom:
+        1px solid
+        rgba(255,255,255,0.05);
+
+      transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+
+    }
+
+
+    nav.scrolled {
+
+      background:
+        rgba(8,11,18,0.93);
+
+      box-shadow:
+        0 10px 35px
+        rgba(0,0,0,0.25);
+
+    }
+
+
+    .logo {
+
+      position: relative;
+
+      z-index: 2;
+
+      font-family:
+        "Oswald",
+        sans-serif;
+
+      font-size: 24px;
+
+      font-weight: 700;
+
+      letter-spacing: -1px;
+
+      text-decoration: none;
+
+    }
+
+
+    .logo span {
+      color: var(--accent);
+    }
+
+
+    nav ul {
+
+      list-style: none;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+
+
+    nav ul a {
+
+      position: relative;
+
+      display: inline-flex;
+
+      padding:
+        10px 14px;
+
+      text-decoration: none;
+
+      color: #a9afbd;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      border-radius: 10px;
+
+      transition: 0.3s ease;
+
+    }
+
+
+    nav ul a:hover {
+
+      color: white;
+
+      background:
+        rgba(255,255,255,0.05);
+
+    }
+
+
+    nav ul a.active {
+
+      color: white;
+
+      background:
+        rgba(255,177,0,0.12);
+
+    }
+
+
+    nav ul a.active::after {
+
+      content: "";
+
+      position: absolute;
+
+      bottom: 3px;
+
+      left: 50%;
+
+      transform:
+        translateX(-50%);
+
+      width: 5px;
+      height: 5px;
+
+      border-radius: 50%;
+
+      background:
+        var(--accent);
+
+      box-shadow:
+        0 0 10px
+        var(--accent);
+
+    }
+
+
+    .menu-toggle {
+
+      display: none;
+
+      width: 44px;
+      height: 44px;
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius: 12px;
+
+      color: white;
+
+      background:
+        rgba(255,255,255,0.04);
+
+      cursor: pointer;
+
+      font-size: 19px;
+
+      align-items: center;
+
+      justify-content: center;
+
+    }
+
+
+    /* ==========================================================
+       HERO
+    =========================================================== */
+
+    .hero {
+
+      min-height: 100vh;
+
+      padding:
+        145px 7% 80px;
+
+      display: grid;
+
+      grid-template-columns:
+        1.1fr 0.9fr;
+
+      align-items: center;
+
+      gap: 70px;
+
+    }
+
+
+    .hero-text {
+
+      animation:
+        heroFade 0.9s ease forwards;
+
+    }
+
+
+    @keyframes heroFade {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(30px);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0);
+
+      }
+
+    }
+
+
+    .tag {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      padding:
+        9px 15px;
+
+      border-radius: 100px;
+
+      background:
+        rgba(255,177,0,0.09);
+
+      border:
+        1px solid
+        rgba(255,177,0,0.27);
+
+      color:
+        #ffd966;
+
+      font-size: 13px;
+
+      margin-bottom: 25px;
+
+    }
+
+
+    .dot {
+
+      width: 7px;
+      height: 7px;
+
+      background:
+        var(--accent);
+
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 15px
+        var(--accent);
+
+      animation:
+        pulse 1.5s infinite;
+
+    }
+
+
+    @keyframes pulse {
+
+      50% {
+
+        transform:
+          scale(1.5);
+
+        opacity: 0.5;
+
+      }
+
+    }
+
+
+    .hero h1 {
+
+      font-family:
+        "Oswald",
+        sans-serif;
+
+      font-size:
+        clamp(58px,8vw,112px);
+
+      line-height: 0.90;
+
+      letter-spacing: -7px;
+
+      margin-bottom: 28px;
+
+    }
+
+
+    .hero h1 .gradient-name {
+
+      background:
+        linear-gradient(
+          90deg,
+          #ffffff,
+          #ffd966,
+          #ff6a3d
+        );
+
+      -webkit-background-clip: text;
+
+      background-clip: text;
+
+      -webkit-text-fill-color:
+        transparent;
+
+    }
+
+
+    .typing-line {
+
+      height: 27px;
+
+      margin-bottom: 18px;
+
+      color:
+        var(--accent-light);
+
+      font-family:
+        "Oswald",
+        sans-serif;
+
+      font-weight: 600;
+
+      font-size: 17px;
+
+    }
+
+
+    .typing-line::after {
+
+      content: "|";
+
+      margin-left: 3px;
+
+      animation:
+        blink 0.7s infinite;
+
+    }
+
+
+    @keyframes blink {
+
+      50% {
+        opacity: 0;
+      }
+
+    }
+
+
+    /* ==========================================================
+       SIGNAL LINE
+    =========================================================== */
+
+    .signal-line {
+
+      position: relative;
+
+      width: 230px;
+      height: 2px;
+
+      margin-bottom: 30px;
+
+      background-image:
+
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.22) 0 9px,
+          transparent 9px 17px
+        );
+
+    }
+
+
+    .signal-pulse {
+
+      position: absolute;
+
+      top: 50%;
+      left: 0;
+
+      width: 9px;
+      height: 9px;
+
+      margin-top: -4.5px;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--accent),
+          var(--cyan)
+        );
+
+      box-shadow:
+        0 0 14px
+        var(--accent);
+
+      animation:
+        signalRun 3.4s
+        cubic-bezier(0.65,0,0.35,1)
+        infinite;
+
+    }
+
+
+    @keyframes signalRun {
+
+      0% {
+        left: 0;
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      88% {
+        opacity: 1;
+      }
+
+      100% {
+        left: calc(100% - 9px);
+        opacity: 0;
+      }
+
+    }
+
+
+    .hero-description {
+
+      max-width: 600px;
+
+      color:
+        var(--muted);
+
+      font-size: 16px;
+
+      line-height: 1.9;
+
+      margin-bottom: 32px;
+
+    }
+
+
+    .buttons {
+
+      display: flex;
+
+      gap: 13px;
+
+      flex-wrap: wrap;
+
+    }
+
+
+    .btn {
+
+      position: relative;
+
+      overflow: hidden;
+
+      display: inline-flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 9px;
+
+      min-height: 48px;
+
+      padding:
+        0 22px;
+
+      border-radius: 13px;
+
+      border: none;
+
+      cursor: pointer;
+
+      font-weight: 700;
+
+      font-size: 13px;
+
+      text-decoration: none;
+
+      transition:
+        transform 0.3s,
+        box-shadow 0.3s,
+        background 0.3s;
+
+    }
+
+
+    .btn-primary {
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--accent),
+          var(--accent2)
+        );
+
+      box-shadow:
+        0 12px 35px
+        rgba(255,177,0,0.24);
+
+    }
+
+
+    .btn-primary:hover {
+
+      transform:
+        translateY(-4px);
+
+      box-shadow:
+        0 18px 50px
+        rgba(255,177,0,0.38);
+
+    }
+
+
+    .btn-outline {
+
+      color: white;
+
+      background:
+        rgba(255,255,255,0.035);
+
+      border:
+        1px solid
+        var(--border);
+
+    }
+
+
+    .btn-outline:hover {
+
+      transform:
+        translateY(-4px);
+
+      background:
+        rgba(255,255,255,0.08);
+
+    }
+
+
+    /* ==========================================================
+       PROFILE
+    =========================================================== */
+
+    .profile-wrapper {
+
+      display: flex;
+
+      justify-content: center;
+
+      perspective: 1000px;
+
+    }
+
+
+    .profile-card {
+
+      position: relative;
+
+      width:
+        min(370px,90vw);
+
+      padding: 15px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,0.12),
+          rgba(255,255,255,0.02)
+        );
+
+      border:
+        1px solid
+        rgba(255,255,255,0.10);
+
+      box-shadow:
+        var(--shadow);
+
+      transform:
+        rotate(2.5deg);
+
+      transition:
+        transform 0.5s,
+        border-color 0.4s;
+
+    }
+
+
+    .profile-card::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: -1px;
+
+      z-index: -1;
+
+      border-radius: 31px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,177,0,0.4),
+          transparent,
+          rgba(255,106,61,0.3)
+        );
+
+      opacity: 0;
+
+      transition: 0.4s;
+
+    }
+
+
+    .profile-card:hover {
+
+      transform:
+        rotate(0deg)
+        translateY(-10px);
+
+    }
+
+
+    .profile-card:hover::before {
+      opacity: 1;
+    }
+
+
+    .profile-image {
+
+      position: relative;
+
+      height: 430px;
+
+      border-radius: 22px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,177,0,0.3),
+          rgba(255,106,61,0.2)
+        ),
+        #10182a;
+
+    }
+
+
+    .profile-image img {
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      object-position: center;
+
+      transition:
+        transform 0.6s ease;
+
+    }
+
+
+    .profile-card:hover
+    .profile-image img {
+
+      transform:
+        scale(1.04);
+
+    }
+
+
+    .profile-overlay {
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(
+          to top,
+          rgba(5,5,10,0.42),
+          transparent 40%
+        );
+
+      pointer-events: none;
+
+    }
+
+
+    .profile-badge {
+
+      position: absolute;
+
+      top: 18px;
+      right: 18px;
+
+      z-index: 2;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      padding:
+        8px 12px;
+
+      border-radius: 100px;
+
+      background:
+        rgba(10,15,26,0.65);
+
+      backdrop-filter:
+        blur(10px);
+
+      border:
+        1px solid
+        rgba(255,255,255,0.1);
+
+      color:
+        #d8d8df;
+
+      font-size: 11px;
+
+      font-weight: 600;
+
+    }
+
+
+    .profile-badge span {
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background:
+        var(--green);
+
+      box-shadow:
+        0 0 10px
+        var(--green);
+
+    }
+
+
+    .profile-info {
+
+      padding:
+        21px 8px 8px;
+
+    }
+
+
+    .profile-info h3 {
+
+      font-family:
+        "Oswald",
+        sans-serif;
+
+      font-size: 25px;
+
+    }
+
+
+    .profile-info p {
+
+      color:
+        var(--muted);
+
+      font-size: 13px;
+
+      margin-top: 6px;
+
+    }
+
+
+    /* ==========================================================
+       SOCIALS
+    =========================================================== */
+
+    .socials {
+
+      display: flex;
+
+      gap: 9px;
+
+      margin-top: 17px;
+
+    }
+
+
+    .social-link {
+
+      width: 37px;
+      height: 37px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      border-radius: 10px;
+
+      text-decoration: none;
+
+      background:
+        rgba(255,255,255,0.04);
+
+      border:
+        1px solid
+        var(--border);
+
+      color:
+        var(--muted);
+
+      transition: 0.3s;
+
+    }
+
+
+    .social-link:hover {
+
+      color: white;
+
+      transform:
+        translateY(-3px);
+
+      border-color:
+        rgba(255,177,0,0.45);
+
+      background:
+        rgba(255,177,0,0.12);
+
+    }
+
+
+    /* ==========================================================
+       STATS
+    =========================================================== */
+
+    .stats {
+
+      padding:
+        0 7% 60px;
+
+    }
+
+
+    .stats-grid {
+
+      max-width: 1050px;
+
+      margin: auto;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(4,1fr);
+
+      gap: 14px;
+
+    }
+
+
+    .stat-card {
+
+      padding:
+        24px 18px;
+
+      text-align: center;
+
+      border-radius: 20px;
+
+      background:
+        rgba(255,255,255,0.035);
+
+      border:
+        1px solid
+        var(--border);
+
+      transition: 0.3s;
+
+    }
+
+
+    .stat-card:hover {
+
+      transform:
+        translateY(-5px);
+
+      border-color:
+        var(--border-hover);
+
+    }
+
+
+    .stat-number {
+
+      display: block;
+
+      font-family:
+        "Oswald";
+
+      font-size: 32px;
+
+      font-weight: 700;
+
+      background:
+        linear-gradient(
+          90deg,
+          white,
+          var(--accent-light)
+        );
+
+      -webkit-background-clip:
+        text;
+
+      background-clip:
+        text;
+
+      color:
+        transparent;
+
+      margin-bottom: 6px;
+
+    }
+
+
+    .stat-label {
+
+      color:
+        var(--muted);
+
+      font-size: 12px;
+
+    }
+
+
+    /* ==========================================================
+       GLOBAL SECTION
+    =========================================================== */
+
+    section {
+
+      padding:
+        110px 7%;
+
+    }
+
+
+    .section-heading {
+
+      max-width: 760px;
+
+      margin-bottom: 55px;
+
+    }
+
+
+    .section-label {
+
+      color:
+        var(--accent-light);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 14px;
+
+    }
+
+
+    .section-title {
+
+      font-family:
+        "Oswald",
+        sans-serif;
+
+      font-size:
+        clamp(38px,5vw,64px);
+
+      line-height: 1;
+
+      letter-spacing: -3px;
+
+      margin-bottom: 15px;
+
+    }
+
+
+    .section-description {
+
+      color:
+        var(--muted);
+
+      line-height: 1.8;
+
+      font-size: 14px;
+
+    }
+
+
+    /* ==========================================================
+       GLASS
+    =========================================================== */
+
+    .glass {
+
+      position: relative;
+
+      background:
+        var(--bg-card);
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius:
+        var(--radius);
+
+      padding: 30px;
+
+      backdrop-filter:
+        blur(15px);
+
+      -webkit-backdrop-filter:
+        blur(15px);
+
+      transition:
+        transform 0.4s,
+        border-color 0.4s,
+        background 0.4s;
+
+    }
+
+
+    .glass:hover {
+
+      transform:
+        translateY(-6px);
+
+      border-color:
+        var(--border-hover);
+
+      background:
+        var(--bg-card-hover);
+
+    }
+
+
+    .glass h3 {
+
+      font-family:
+        "Oswald",
+        sans-serif;
+
+      font-size: 22px;
+
+      margin-bottom: 14px;
+
+    }
+
+
+    .glass p {
+
+      color:
+        var(--muted);
+
+      line-height: 1.8;
+
+      font-size: 14px;
+
+    }
+
+
+    /* ==========================================================
+       ABOUT
+    =========================================================== */
+
+    .about-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 24px;
+
+    }
+
+
+    .about-intro {
+
+      min-height: 300px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+    }
+
+
+    .quote {
+
+      margin-top: 24px;
+
+      padding:
+        16px 18px;
+
+      border-radius: 15px;
+
+      border-left:
+        3px solid
+        var(--accent);
+
+      background:
+        rgba(255,177,0,0.06);
+
+      color:
+        #c5c6ce;
+
+      line-height: 1.7;
+
+      font-size: 13px;
+
+    }
+
+
+    .info-list {
+
+      display: grid;
+
+      gap: 15px;
+
+    }
+
+
+    .info-item {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 20px;
+
+      padding-bottom: 14px;
+
+      border-bottom:
+        1px solid
+        rgba(255,255,255,0.06);
+
+      font-size: 13px;
+
+    }
+
+
+    .info-item:last-child {
+
+      border-bottom: none;
+
+      padding-bottom: 0;
+
+    }
+
+
+    .info-item span:first-child {
+      color: var(--muted);
+    }
+
+
+    .info-item strong {
+      text-align: right;
+    }
+
+
+    /* ==========================================================
+       HOBBY
+    =========================================================== */
+
+    .hobby-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap: 24px;
+
+    }
+
+
+    .hobby {
+
+      min-height: 260px;
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+
+    .hobby::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 140px;
+      height: 140px;
+
+      border-radius: 50%;
+
+      right: -60px;
+      bottom: -60px;
+
+      background:
+        rgba(255,177,0,0.09);
+
+      transition: 0.5s;
+
+    }
+
+
+    .hobby:hover::after {
+
+      transform:
+        scale(1.6);
+
+    }
+
+
+    .hobby-number {
+
+      position: absolute;
+
+      right: 20px;
+      top: 10px;
+
+      font-family:
+        "Oswald";
+
+      font-size: 82px;
+
+      font-weight: 700;
+
+      color:
+        rgba(255,255,255,0.045);
+
+    }
+
+
+    .hobby-icon {
+
+      width: 58px;
+      height: 58px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 17px;
+
+      margin-bottom: 25px;
+
+      font-size: 26px;
+
+      background:
+        rgba(255,177,0,0.10);
+
+      border:
+        1px solid
+        rgba(255,177,0,0.20);
+
+    }
+
+
+    .hobby h3 {
+
+      font-size: 25px;
+
+      margin-bottom: 10px;
+
+    }
+
+
+    /* ==========================================================
+       SKILLS
+    =========================================================== */
+
+    .skills-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap: 24px;
+
+    }
+
+
+    .skill-card {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 24px;
+
+    }
+
+
+    .skill {
+
+      display: grid;
+
+      gap: 10px;
+
+    }
+
+
+    .skill-info {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      font-size: 13px;
+
+    }
+
+
+    .skill-info span:first-child {
+
+      color: #e7e7ec;
+
+      font-weight: 600;
+
+    }
+
+
+    .skill-info span:last-child {
+
+      color:
+        var(--muted);
+
+    }
+
+
+    .skill-bar {
+
+      height: 8px;
+
+      background:
+        rgba(255,255,255,0.05);
+
+      border-radius: 100px;
+
+      overflow: hidden;
+
+    }
+
+
+    .skill-progress {
+
+      width: 0;
+
+      height: 100%;
+
+      border-radius: inherit;
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent2)
+        );
+
+      transition:
+        width 1.3s ease;
+
+    }
+
+
+    .tools-list {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+    }
+
+
+    .tool-tag {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      padding:
+        10px 13px;
+
+      border-radius: 11px;
+
+      color:
+        #c5c6ce;
+
+      font-size: 12px;
+
+      background:
+        rgba(255,255,255,0.035);
+
+      border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    }
+
+
+    /* ==========================================================
+       CERTIFICATES
+    =========================================================== */
+
+    .certificates {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap: 24px;
+
+      align-items: start;
+
+    }
+
+
+    .certificate {
+
+      overflow: hidden;
+
+      padding: 0;
+
+      cursor: pointer;
+
+    }
+
+
+    .certificate-img {
+
+      position: relative;
+
+      height: 225px;
+
+      background:
+        #10182a;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      overflow: hidden;
+
+    }
+
+
+    .certificate-img img {
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+
+    }
+
+
+    .certificate:hover
+    .certificate-img img {
+
+      transform:
+        scale(1.06);
+
+      filter:
+        brightness(0.75);
+
+    }
+
+
+    .certificate-view {
+
+      position: absolute;
+
+      inset: 0;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background:
+        rgba(10,15,26,0.32);
+
+      opacity: 0;
+
+      transition: 0.3s;
+
+    }
+
+
+    .certificate-view i {
+
+      width: 48px;
+      height: 48px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.14);
+
+      backdrop-filter:
+        blur(10px);
+
+      font-size: 17px;
+
+    }
+
+
+    .certificate:hover
+    .certificate-view {
+
+      opacity: 1;
+
+    }
+
+
+    .certificate-info {
+
+      padding: 22px;
+
+    }
+
+
+    .certificate-info h3 {
+
+      font-size: 17px;
+
+      margin-bottom: 8px;
+
+    }
+
+
+    .certificate-info p {
+
+      color:
+        var(--muted);
+
+      font-size: 12px;
+
+      line-height: 1.7;
+
+    }
+
+
+    .certificate-category {
+
+      display: inline-flex;
+
+      padding:
+        6px 9px;
+
+      margin-bottom: 12px;
+
+      border-radius: 100px;
+
+      color:
+        var(--accent-light);
+
+      background:
+        rgba(255,177,0,0.09);
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1px;
+
+    }
+
+
+    .certificate-placeholder {
+
+      text-align: center;
+
+      color: #6e707a;
+
+      padding: 20px;
+
+    }
+
+
+    .certificate-placeholder span {
+
+      display: block;
+
+      font-size: 38px;
+
+      margin-bottom: 10px;
+
+    }
+
+
+    /* ==========================================================
+       LIGHTBOX
+    =========================================================== */
+
+    .lightbox {
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 5000;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 30px;
+
+      background:
+        rgba(4,4,8,0.92);
+
+      backdrop-filter:
+        blur(18px);
+
+      opacity: 0;
+
+      visibility: hidden;
+
+      transition: 0.3s;
+
+    }
+
+
+    .lightbox.active {
+
+      opacity: 1;
+
+      visibility: visible;
+
+    }
+
+
+    .lightbox img {
+
+      max-width:
+        min(1000px,92vw);
+
+      max-height: 85vh;
+
+      border-radius: 16px;
+
+      box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.65);
+
+      transform:
+        scale(0.92);
+
+      transition: 0.3s;
+
+    }
+
+
+    .lightbox.active img {
+
+      transform:
+        scale(1);
+
+    }
+
+
+    .lightbox-close {
+
+      position: absolute;
+
+      top: 25px;
+      right: 25px;
+
+      width: 46px;
+      height: 46px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border:
+        1px solid
+        rgba(255,255,255,0.15);
+
+      border-radius: 13px;
+
+      color: white;
+
+      background:
+        rgba(255,255,255,0.08);
+
+      cursor: pointer;
+
+      font-size: 18px;
+
+    }
+
+
+    /* ==========================================================
+       TIMELINE
+    =========================================================== */
+
+    .timeline {
+
+      max-width: 900px;
+
+      border-left:
+        1px solid
+        rgba(255,255,255,0.12);
+
+      margin-left: 10px;
+
+    }
+
+
+    .timeline-item {
+
+      position: relative;
+
+      padding:
+        0 0 55px 40px;
+
+    }
+
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+
+    .timeline-item::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 13px;
+      height: 13px;
+
+      border-radius: 50%;
+
+      background:
+        var(--accent);
+
+      left: -7px;
+      top: 5px;
+
+      box-shadow:
+        0 0 20px
+        var(--accent);
+
+    }
+
+
+    .timeline-year {
+
+      color:
+        var(--accent-light);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      letter-spacing: 1px;
+
+      margin-bottom: 8px;
+
+    }
+
+
+    .timeline h3 {
+
+      font-size: 22px;
+
+      margin-bottom: 8px;
+
+    }
+
+
+    .timeline p {
+
+      color:
+        var(--muted);
+
+      line-height: 1.8;
+
+      font-size: 14px;
+
+      max-width: 650px;
+
+    }
+
+
+    /* ==========================================================
+       CONTACT
+    =========================================================== */
+
+    .contact {
+
+      text-align: center;
+
+      padding-bottom: 80px;
+
+    }
+
+
+    .contact-box {
+
+      position: relative;
+
+      overflow: hidden;
+
+      max-width: 900px;
+
+      margin: auto;
+
+      padding:
+        65px 35px;
+
+      border-radius: 32px;
+
+      background:
+
+        radial-gradient(
+          circle at center,
+          rgba(255,177,0,0.14),
+          transparent 60%
+        ),
+
+        var(--bg-card);
+
+      border:
+        1px solid
+        var(--border);
+
+    }
+
+
+    .contact-box::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 250px;
+      height: 250px;
+
+      top: -150px;
+      right: -100px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,106,61,0.10);
+
+      filter:
+        blur(40px);
+
+    }
+
+
+    .contact h2 {
+
+      font-family:
+        "Oswald";
+
+      font-size:
+        clamp(40px,6vw,70px);
+
+      letter-spacing: -3px;
+
+      line-height: 1;
+
+      margin-bottom: 20px;
+
+    }
+
+
+    .contact h2 span {
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--accent-light),
+          #ff6a3d
+        );
+
+      -webkit-background-clip: text;
+
+      background-clip: text;
+
+      color: transparent;
+
+    }
+
+
+    .contact p {
+
+      color:
+        var(--muted);
+
+      margin:
+        0 auto 30px;
+
+      max-width: 560px;
+
+      line-height: 1.8;
+
+      font-size: 14px;
+
+    }
+
+
+    /* ==========================================================
+       FOOTER
+    =========================================================== */
+
+    footer {
+
+      text-align: center;
+
+      padding:
+        35px 20px;
+
+      color:
+        #686a73;
+
+      font-size: 12px;
+
+      border-top:
+        1px solid
+        rgba(255,255,255,0.05);
+
+    }
+
+
+    footer strong {
+      color: #a3a4aa;
+    }
+
+
+    footer i {
+      color: #ff5f6d;
+    }
+
+
+    /* ==========================================================
+       BACK TO TOP
+    =========================================================== */
+
+    .back-to-top {
+
+      position: fixed;
+
+      right: 25px;
+      bottom: 25px;
+
+      z-index: 999;
+
+      width: 47px;
+      height: 47px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+      border-radius: 14px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,177,0,0.90),
+          rgba(255,106,61,0.90)
+        );
+
+      cursor: pointer;
+
+      opacity: 0;
+
+      visibility: hidden;
+
+      transform:
+        translateY(20px);
+
+      transition: 0.3s;
+
+      box-shadow:
+        0 10px 35px
+        rgba(255,177,0,0.25);
+
+    }
+
+
+    .back-to-top.show {
+
+      opacity: 1;
+
+      visibility: visible;
+
+      transform:
+        translateY(0);
+
+    }
+
+
+    .back-to-top:hover {
+
+      transform:
+        translateY(-5px);
+
+    }
+
+
+    /* ==========================================================
+       REVEAL
+    =========================================================== */
+
+    .reveal {
+
+      opacity: 0;
+
+      transform:
+        translateY(38px);
+
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+    }
+
+
+    .reveal.active {
+
+      opacity: 1;
+
+      transform:
+        translateY(0);
+
+    }
+
+
+    .delay-1 {
+      transition-delay: 0.1s;
+    }
+
+
+    .delay-2 {
+      transition-delay: 0.2s;
+    }
+
+
+    .delay-3 {
+      transition-delay: 0.3s;
+    }
+
+
+    /* ==========================================================
+       TABLET
+    =========================================================== */
+
+    @media (max-width: 1000px) {
+
+      nav {
+        padding: 0 5%;
+      }
+
+
+      .hero {
+
+        padding-left: 5%;
+        padding-right: 5%;
+
+        grid-template-columns:
+          1fr 0.8fr;
+
+        gap: 40px;
+
+      }
+
+
+      section {
+
+        padding-left: 5%;
+        padding-right: 5%;
+
+      }
+
+
+      .stats {
+
+        padding-left: 5%;
+        padding-right: 5%;
+
+      }
+
+
+      .certificates {
+
+        grid-template-columns:
+          repeat(2,1fr);
+
+      }
+
+
+      .hero h1 {
+
+        letter-spacing: -5px;
+
+      }
+
+    }
+
+
+    /* ==========================================================
+       MOBILE
+    =========================================================== */
+
+    @media (max-width: 800px) {
+
+      .cursor-glow {
+        display: none;
+      }
+
+
+      nav ul {
+
+        position: fixed;
+
+        top:
+          var(--navbar-height);
+
+        left: 0;
+
+        width: 100%;
+
+        height:
+          calc(100vh - var(--navbar-height));
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 30px;
+
+        background:
+          rgba(8,11,18,0.97);
+
+        backdrop-filter:
+          blur(30px);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform:
+          translateY(-15px);
+
+        transition: 0.3s;
+
+      }
+
+
+      nav ul.active {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform:
+          translateY(0);
+
+      }
+
+
+      nav ul a {
+
+        font-family:
+          "Oswald";
+
+        font-size: 26px;
+
+        padding:
+          11px 20px;
+
+      }
+
+
+      .menu-toggle {
+
+        display: flex;
+
+      }
+
+
+      .hero {
+
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding-top: 130px;
+
+        padding-bottom: 70px;
+
+        text-align: center;
+
+      }
+
+
+      .hero-text {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+      }
+
+
+      .hero h1 {
+
+        font-size:
+          clamp(60px,17vw,88px);
+
+        letter-spacing: -5px;
+
+      }
+
+
+      .hero-description {
+
+        font-size: 15px;
+
+      }
+
+
+      .signal-line {
+
+        margin-left: auto;
+        margin-right: auto;
+
+      }
+
+
+      .buttons {
+
+        justify-content: center;
+
+      }
+
+
+      .profile-card {
+
+        transform: rotate(0);
+
+      }
+
+
+      .profile-wrapper {
+
+        margin-top: 15px;
+
+      }
+
+
+      .stats-grid {
+
+        grid-template-columns:
+          repeat(2,1fr);
+
+      }
+
+
+      .about-grid,
+      .hobby-grid,
+      .skills-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+
+      .certificates {
+
+        grid-template-columns:
+          repeat(2,1fr);
+
+      }
+
+    }
+
+
+    /* ==========================================================
+       SMALL MOBILE
+    =========================================================== */
+
+    @media (max-width: 560px) {
+
+      :root {
+
+        --navbar-height: 68px;
+
+      }
+
+
+      nav {
+        padding: 0 5%;
+      }
+
+
+      .logo {
+        font-size: 21px;
+      }
+
+
+      section {
+
+        padding-top: 85px;
+        padding-bottom: 85px;
+
+      }
+
+
+      .hero {
+        padding-top: 115px;
+      }
+
+
+      .hero h1 {
+
+        font-size: 57px;
+
+        letter-spacing: -4px;
+
+      }
+
+
+      .typing-line {
+        font-size: 14px;
+      }
+
+
+      .profile-image {
+        height: 400px;
+      }
+
+
+      .stats {
+        padding-bottom: 40px;
+      }
+
+
+      .stats-grid {
+        gap: 10px;
+      }
+
+
+      .stat-card {
+        padding: 20px 12px;
+      }
+
+
+      .stat-number {
+        font-size: 27px;
+      }
+
+
+      .section-title {
+        letter-spacing: -2px;
+      }
+
+
+      .glass {
+        padding: 24px;
+      }
+
+
+      .certificates {
+        grid-template-columns: 1fr;
+      }
+
+
+      .certificate-img {
+        height: 250px;
+      }
+
+
+      .info-item {
+        align-items: flex-start;
+      }
+
+
+      .back-to-top {
+
+        width: 43px;
+        height: 43px;
+
+        right: 17px;
+        bottom: 17px;
+
+      }
+
+
+      .contact-box {
+        padding: 50px 22px;
+      }
+
+
+      /* hujan lebih sedikit di HP */
+
+      .raindrop {
+        opacity: 0.5;
+      }
+
+
+      .leaf {
+        opacity: 0.55;
+      }
+
+    }
+
+
+    /* ==========================================================
+       REDUCE MOTION
+    =========================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      * {
+
+        animation-duration:
+          0.01ms !important;
+
+        animation-iteration-count:
+          1 !important;
+
+        scroll-behavior:
+          auto !important;
+
+      }
+
+
+      #weather-effects {
+        display: none;
+      }
+
+    }
+
+
+
+    /* ==========================================================
+       CERTIFICATE HORIZONTAL SLIDER OVERRIDE
+       Perubahan hanya untuk tampilan sertifikat.
+    =========================================================== */
+
+    .certificates {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 24px;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 2px 18px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) rgba(255,255,255,0.08);
+      align-items: stretch;
+    }
+
+    .certificates > .certificate {
+      flex: 0 0 calc((100% - 48px) / 3) !important;
+      width: calc((100% - 48px) / 3) !important;
+      min-width: 0;
+      height: auto !important;
+      min-height: 0 !important;
+      align-self: stretch !important;
+      scroll-snap-align: start;
+    }
+
+    .certificates::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .certificates::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+    }
+
+    .certificates::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 20px;
+    }
+
+    @media (max-width: 1000px) {
+      .certificates > .certificate {
+        flex-basis: calc((100% - 24px) / 2) !important;
+        width: calc((100% - 24px) / 2) !important;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .certificates > .certificate {
+        flex-basis: 75% !important;
+        width: 75% !important;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .certificates > .certificate {
+        flex-basis: 85% !important;
+        width: 85% !important;
+      }
+
+      .certificates .certificate-img {
+        height: 250px;
+      }
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- ==========================================================
+       WEATHER EFFECT
+  =========================================================== -->
+
+  <div id="weather-effects">
+
+    <div id="rain-container"></div>
+
+    <div id="leaf-container"></div>
+
+    <div id="lightning-flash"></div>
+
+  </div>
+
+
+  <!-- ==========================================================
+       SCROLL PROGRESS
+  =========================================================== -->
+
+  <div
+    class="scroll-progress"
+    id="scrollProgress"
+  ></div>
+
+
+  <!-- ==========================================================
+       BACKGROUND
+  =========================================================== -->
+
+  <div class="orb one"></div>
+
+  <div class="orb two"></div>
+
+  <div class="orb three"></div>
+
+  <div
+    class="cursor-glow"
+    id="cursorGlow"
+  ></div>
+
+
+  <!-- ==========================================================
+       NAVBAR
+  =========================================================== -->
+
+  <nav id="navbar">
+
+    <a
+      href="#home"
+      class="logo"
+    >
+      MICHELLE<span>.</span>
+    </a>
+
+
+    <ul id="navMenu">
+
+      <li>
+        <a
+          href="#home"
+          class="nav-link active"
+        >
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#about"
+          class="nav-link"
+        >
+          About
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#hobby"
+          class="nav-link"
+        >
+          Hobby
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#skills"
+          class="nav-link"
+        >
+          Skills
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#certificate"
+          class="nav-link"
+        >
+          Certificate
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#education"
+          class="nav-link"
+        >
+          Education
+        </a>
+      </li>
+
+    </ul>
+
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Buka menu"
+    >
+
+      <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+  </nav>
+
+
+  <!-- ==========================================================
+       HERO
+  =========================================================== -->
+
+  <main
+    id="home"
+    class="hero"
+  >
+
+    <div class="hero-text">
+
+      <div class="tag">
+
+        <div class="dot"></div>
+
+        Welcome to my portfolio
+
+      </div>
+
+
+      <h1>
+
+        Hi, I'm<br>
+
+        <span class="gradient-name">
+          Michelle.
+        </span>
+
+      </h1>
+
+
+      <div
+        class="typing-line"
+        id="typingText"
+      ></div>
+
+
+      <div
+        class="signal-line"
+        aria-hidden="true"
+      >
+
+        <span class="signal-pulse"></span>
+
+      </div>
+
+
+      <p class="hero-description">
+
+        Pelajar SMK Taruna Bhakti yang memiliki semangat
+        untuk terus berkembang, aktif dalam olahraga,
+        mempelajari teknologi jaringan, dan selalu tertarik
+        untuk mencoba pengalaman serta hal-hal baru.
+
+      </p>
+
+
+      <div class="buttons">
+
+        <a
+          href="#about"
+          class="btn btn-primary"
+        >
+
+          <i class="fa-solid fa-arrow-down"></i>
+
+          Explore Portfolio
+
+        </a>
+
+
+        <a
+          href="#certificate"
+          class="btn btn-outline"
+        >
+
+          <i class="fa-solid fa-award"></i>
+
+          View Certificates
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="profile-wrapper">
+
+      <div class="profile-card">
+
+        <div class="profile-image">
+
+          <!-- FOTO PROFILE TETAP -->
+
+          <img
+            src="assets/profil.jpeg"
+            alt="Michelle"
+          >
+
+          <div class="profile-overlay"></div>
+
+
+          <div class="profile-badge">
+
+            <span></span>
+
+            Student
+
+          </div>
+
+        </div>
+
+
+        <div class="profile-info">
+
+          <h3>
+            Michelle
+          </h3>
+
+          <p>
+            Student • Runner • Futsal Enthusiast
+          </p>
+
+
+          <div class="socials">
+
+            <!-- INSTAGRAM -->
+
+            <a
+              href="https://www.instagram.com/_4ushell?stkn=emVydzJ1eHo3ejE3"
+              class="social-link"
+              aria-label="Instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+
+            <!-- WHATSAPP -->
+
+            <a
+              href="https://wa.me/6285813123254"
+              class="social-link"
+              aria-label="WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <i class="fa-brands fa-whatsapp"></i>
+
+            </a>
+
+
+            <!-- TIKTOK -->
+
+            <a
+              href="https://www.tiktok.com/@xhell_66"
+              class="social-link"
+              aria-label="TikTok"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <i class="fa-brands fa-tiktok"></i>
+
+            </a>
+
+
+            <!-- CERTIFICATE -->
+
+            <a
+              href="#certificate"
+              class="social-link"
+              aria-label="Certificate"
+            >
+
+              <i class="fa-solid fa-award"></i>
+
+            </a>
+
+
+            <!-- EDUCATION -->
+
+            <a
+              href="#education"
+              class="social-link"
+              aria-label="Education"
+            >
+
+              <i class="fa-solid fa-graduation-cap"></i>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ==========================================================
+       STATS
+  =========================================================== -->
+
+  <div class="stats reveal">
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+
+        <span class="stat-number">
+          16
+        </span>
+
+        <span class="stat-label">
+          Years Old
+        </span>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <span class="stat-number">
+          3+
+        </span>
+
+        <span class="stat-label">
+          Certificates
+        </span>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <span class="stat-number">
+          2
+        </span>
+
+        <span class="stat-label">
+          Favorite Sports
+        </span>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <span class="stat-number">
+          ∞
+        </span>
+
+        <span class="stat-label">
+          Things to Learn
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==========================================================
+       ABOUT
+  =========================================================== -->
+
+  <section id="about">
+
+    <div class="section-heading reveal">
+
+      <div class="section-label">
+        01 — About Me
+      </div>
+
+      <h2 class="section-title">
+        Get to know me.
+      </h2>
+
+      <p class="section-description">
+
+        Sedikit informasi mengenai diri saya,
+        pendidikan, ketertarikan dan aktivitas yang
+        sedang saya jalani.
+
+      </p>
+
+    </div>
+
+
+    <div class="about-grid">
+
+      <div class="glass about-intro reveal">
+
+        <div>
+
+          <h3>
+            Tentang Saya 👋
+          </h3>
+
+          <p>
+
+            Halo! Saya Michelle, seorang pelajar
+            yang sedang menempuh pendidikan di
+            SMK Taruna Bhakti.
+
+            Saya memiliki ketertarikan pada olahraga,
+            teknologi, jaringan komputer, serta senang
+            mengembangkan diri melalui berbagai
+            pengalaman dan aktivitas positif.
+
+          </p>
+
+        </div>
+
+
+        <div class="quote">
+
+          "Terus belajar, terus berkembang,
+          dan jangan takut mencoba sesuatu
+          yang baru."
+
+        </div>
+
+      </div>
+
+
+      <div class="glass reveal delay-1">
+
+        <h3>
+          Personal Info
+        </h3>
+
+
+        <div class="info-list">
+
+          <div class="info-item">
+
+            <span>
+              Nama
+            </span>
+
+            <strong>
+              Michelle
+            </strong>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <span>
+              Umur
+            </span>
+
+            <strong>
+              16 Tahun
+            </strong>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <span>
+              Tanggal Lahir
+            </span>
+
+            <strong>
+              14 Maret 2010
+            </strong>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <span>
+              Sekolah
+            </span>
+
+            <strong>
+              SMK Taruna Bhakti
+            </strong>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <span>
+              Status
+            </span>
+
+            <strong>
+              Student
+            </strong>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <span>
+              Fokus
+            </span>
+
+            <strong>
+              Learning & Growth
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================================
+       HOBBY
+  =========================================================== -->
+
+  <section id="hobby">
+
+    <div class="section-heading reveal">
+
+      <div class="section-label">
+        02 — My Passion
+      </div>
+
+      <h2 class="section-title">
+        Things I love.
+      </h2>
+
+      <p class="section-description">
+
+        Aktivitas yang saya sukai dan membantu
+        membentuk konsistensi, kerja sama,
+        serta semangat untuk berkembang.
+
+      </p>
+
+    </div>
+
+
+    <div class="hobby-grid">
+
+      <div class="glass hobby reveal">
+
+        <div class="hobby-number">
+          01
+        </div>
+
+
+        <div class="hobby-icon">
+
+          <i class="fa-solid fa-person-running"></i>
+
+        </div>
+
+
+        <h3>
+          Running
+        </h3>
+
+
+        <p>
+
+          Berlari menjadi salah satu aktivitas favorit
+          untuk menjaga kebugaran, melatih konsistensi,
+          meningkatkan daya tahan tubuh, dan terus
+          mencoba menjadi lebih baik dari sebelumnya.
+
+        </p>
+
+      </div>
+
+
+      <div class="glass hobby reveal delay-1">
+
+        <div class="hobby-number">
+          02
+        </div>
+
+
+        <div class="hobby-icon">
+
+          <i class="fa-solid fa-futbol"></i>
+
+        </div>
+
+
+        <h3>
+          Futsal
+        </h3>
+
+
+        <p>
+
+          Futsal mengajarkan kerja sama,
+          komunikasi, kecepatan, strategi,
+          sportivitas, dan bagaimana bekerja
+          bersama sebagai sebuah tim.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================================
+       SKILLS
+  =========================================================== -->
+
+  <section id="skills">
+
+    <div class="section-heading reveal">
+
+      <div class="section-label">
+        03 — Skills
+      </div>
+
+      <h2 class="section-title">
+        What I'm learning.
+      </h2>
+
+      <p class="section-description">
+
+        Beberapa kemampuan yang sedang saya
+        pelajari dan terus saya kembangkan.
+
+      </p>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+      <div class="glass skill-card reveal">
+
+        <h3>
+          Technical Skills
+        </h3>
+
+
+        <div
+          class="skill"
+          data-progress="75"
+        >
+
+          <div class="skill-info">
+
+            <span>
+              Networking Fundamental
+            </span>
+
+            <span>
+              75%
+            </span>
+
+          </div>
+
+
+          <div class="skill-bar">
+
+            <div class="skill-progress"></div>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="skill"
+          data-progress="65"
+        >
+
+          <div class="skill-info">
+
+            <span>
+              Linux Fundamental
+            </span>
+
+            <span>
+              65%
+            </span>
+
+          </div>
+
+
+          <div class="skill-bar">
+
+            <div class="skill-progress"></div>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="skill"
+          data-progress="60"
+        >
+
+          <div class="skill-info">
+
+            <span>
+              Fiber Optic Fundamental
+            </span>
+
+            <span>
+              60%
+            </span>
+
+          </div>
+
+
+          <div class="skill-bar">
+
+            <div class="skill-progress"></div>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="skill"
+          data-progress="55"
+        >
+
+          <div class="skill-info">
+
+            <span>
+              HTML & CSS
+            </span>
+
+            <span>
+              55%
+            </span>
+
+          </div>
+
+
+          <div class="skill-bar">
+
+            <div class="skill-progress"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="glass reveal delay-1">
+
+        <h3>
+          Tools & Technologies
+        </h3>
+
+
+        <p style="margin-bottom:22px;">
+
+          Beberapa teknologi dan tools yang
+          sedang atau pernah saya pelajari.
+
+        </p>
+
+
+        <div class="tools-list">
+
+          <span class="tool-tag">
+            <i class="fa-solid fa-network-wired"></i>
+            Networking
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-brands fa-linux"></i>
+            Linux
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-solid fa-server"></i>
+            Server
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-solid fa-globe"></i>
+            Web
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-brands fa-html5"></i>
+            HTML
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-brands fa-css3-alt"></i>
+            CSS
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-solid fa-code"></i>
+            Coding
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-solid fa-wifi"></i>
+            Network
+          </span>
+
+          <span class="tool-tag">
+            <i class="fa-solid fa-terminal"></i>
+            CLI
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================================
+       CERTIFICATES
+  =========================================================== -->
+
+  <section id="certificate">
+
+    <div class="section-heading reveal">
+
+      <div class="section-label">
+        04 — Achievements
+      </div>
+
+      <h2 class="section-title">
+        My certificates.
+      </h2>
+
+      <p class="section-description">
+
+        Dokumentasi pembelajaran serta
+        pencapaian yang telah saya selesaikan.
+
+        Klik sertifikat untuk melihat gambarnya
+        dalam ukuran lebih besar.
+
+      </p>
+
+    </div>
+
+
+    <div class="certificates">
+
+
+      <!-- CERTIFICATE 1 -->
+
+      <div
+        class="glass certificate reveal certificate-clickable"
+        data-image="assets/certificates/sertifikat-1.jpg"
+      >
+
+        <div class="certificate-img">
+
+          <img
+            src="assets/certificates/sertifikat-1.jpg"
+            alt="Sertifikat Fundamental Fiber Optic"
+          >
+
+          <div class="certificate-view">
+
+            <i class="fa-solid fa-expand"></i>
+
+          </div>
+
+        </div>
+
+
+        <div class="certificate-info">
+
+          <span class="certificate-category">
+            Fiber Optic
+          </span>
+
+          <h3>
+            Certificate Fundamental Fiber Optic
+          </h3>
+
+          <p>
+
+            Sertifikat ini didapatkan dengan
+            menyelesaikan video serta kuis
+            pembelajaran tentang dasar-dasar
+            fiber optik.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CERTIFICATE 2 -->
+
+      <div
+        class="glass certificate reveal delay-1 certificate-clickable"
+        data-image="assets/certificates/sertifikat-2.jpeg"
+      >
+
+        <div class="certificate-img">
+
+          <img
+            src="assets/certificates/sertifikat-2.jpeg"
+            alt="Sertifikat Fundamental Network"
+          >
+
+          <div class="certificate-view">
+
+            <i class="fa-solid fa-expand"></i>
+
+          </div>
+
+        </div>
+
+
+        <div class="certificate-info">
+
+          <span class="certificate-category">
+            Networking
+          </span>
+
+          <h3>
+            Certificate Fundamental Network
+          </h3>
+
+          <p>
+
+            Sertifikat ini didapatkan dengan
+            menonton materi pembelajaran dan
+            mengerjakan kuis mengenai
+            dasar-dasar jaringan komputer.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CERTIFICATE 3 -->
+
+      <div
+        class="glass certificate reveal delay-2 certificate-clickable"
+        data-image="assets/certificates/sertifikat-3.jpeg"
+      >
+
+        <div class="certificate-img">
+
+          <img
+            src="assets/certificates/sertifikat-3.jpeg"
+            alt="Sertifikat Fundamental Linux"
+          >
+
+          <div class="certificate-view">
+
+            <i class="fa-solid fa-expand"></i>
+
+          </div>
+
+        </div>
+
+
+        <div class="certificate-info">
+
+          <span class="certificate-category">
+            Linux
+          </span>
+
+          <h3>
+            Certificate Fundamental Linux
+          </h3>
+
+          <p>
+
+            Sertifikat ini didapatkan melalui
+            pembelajaran dasar Linux untuk
+            mengenal command, terminal,
+            file system dan perintah dasar.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CERTIFICATE 4 -->
+
+      <div
+        class="glass certificate reveal delay-1 certificate-clickable"
+        data-image="assets/certificates/mikrotik.jpeg"
+      >
+
+        <div class="certificate-img">
+
+          <img
+            src="assets/certificates/mikrotik.jpeg"
+            alt="Sertifikat Fundamental mikrotik"
+          >
+
+          <div class="certificate-view">
+
+            <i class="fa-solid fa-expand"></i>
+
+          </div>
+
+        </div>
+
+
+        <div class="certificate-info">
+
+          <span class="certificate-category">
+            Networking
+          </span>
+
+          <h3>
+            Certificate Fundamental mikrotik
+          </h3>
+
+          <p>
+
+            Sertifikat ini didapatkan dengan
+            menonton materi pembelajaran dan
+            mengerjakan kuis mengenai
+            dasar-dasar mikrotik.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CERTIFICATE 5 -->
+
+     <div
+        class="glass certificate reveal delay-1 certificate-clickable"
+        data-image="assets/certificates/cisco.jpeg"
+      >
+
+        <div class="certificate-img">
+
+          <img
+            src="assets/certificates/cisco.jpeg"
+            alt="Sertifikat Pengenalan Pnetlab"
+          >
+
+          <div class="certificate-view">
+
+            <i class="fa-solid fa-expand"></i>
+
+          </div>
+
+        </div>
+
+
+        <div class="certificate-info">
+
+          <span class="certificate-category">
+            Networking
+          </span>
+
+          <h3>
+            Certificate Pelatihan dasar cisco
+          </h3>
+
+          <p>
+
+            Sertifikat ini didapatkan dengan
+            menonton dan mengikuti perintah-perintah dasar
+            pada perangkat cisco seperti switch, router,
+            dan yang lainnya
+
+          </p>
+
+        </div>
+
+      </div>
+      <!-- CERTIFICATE 6 -->
+
+      <div
+        class="glass certificate reveal delay-1 certificate-clickable"
+        data-image="assets/certificates/pnet.jpeg"
+      >
+
+        <div class="certificate-img">
+
+          <img
+            src="assets/certificates/pnet.jpeg"
+            alt="Sertifikat Pengenalan Pnetlab"
+          >
+
+          <div class="certificate-view">
+
+            <i class="fa-solid fa-expand"></i>
+
+          </div>
+
+        </div>
+
+
+        <div class="certificate-info">
+
+          <span class="certificate-category">
+            Networking
+          </span>
+
+          <h3>
+            Certificate Pengenalan PnetLab
+          </h3>
+
+          <p>
+
+            Sertifikat ini didapatkan dengan
+            menonton materi pembelajaran dan
+            mengerjakan kuis mengenai
+            apa itu PnetLab.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  <!-- ==========================================================
+       EDUCATION
+  =========================================================== -->
+
+  <section id="education">
+
+    <div class="section-heading reveal">
+
+      <div class="section-label">
+        05 — Education
+      </div>
+
+      <h2 class="section-title">
+        My journey.
+      </h2>
+
+      <p class="section-description">
+
+        Perjalanan pendidikan dan pengembangan
+        diri yang sedang saya jalani.
+
+      </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+      <div class="timeline-item reveal">
+
+        <div class="timeline-year">
+          2025 — PRESENT
+        </div>
+
+        <h3>
+          SMK Taruna Bhakti
+        </h3>
+
+        <p>
+
+          Menempuh pendidikan di SMK Taruna Bhakti
+          dan terus mengembangkan kemampuan,
+          pengalaman, pengetahuan teknologi
+          serta berbagai keterampilan baru.
+
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item reveal">
+
+        <div class="timeline-year">
+          LEARNING JOURNEY
+        </div>
+
+        <h3>
+          Networking & Technology
+        </h3>
+
+        <p>
+
+          Mulai mempelajari dasar jaringan komputer,
+          Linux, server, fiber optic, dan teknologi
+          lain yang berhubungan dengan dunia IT.
+
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item reveal">
+
+        <div class="timeline-year">
+          PERSONAL GROWTH
+        </div>
+
+        <h3>
+          Building Experience
+        </h3>
+
+        <p>
+
+          Mengembangkan diri melalui olahraga,
+          kegiatan sekolah, pengalaman baru,
+          pembelajaran mandiri serta pencapaian
+          yang didokumentasikan melalui sertifikat.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================================
+       CONTACT
+  =========================================================== -->
+
+  <section class="contact">
+
+    <div class="contact-box reveal">
+
+      <div class="section-label">
+        06 — Thank You
+      </div>
+
+
+      <h2>
+
+        Thanks for<br>
+
+        <span>
+          visiting.
+        </span>
+
+      </h2>
+
+
+      <p>
+
+        Terima kasih sudah mengunjungi
+        personal portfolio Michelle.
+
+        Perjalanan belajar masih terus berjalan
+        dan portfolio ini akan terus berkembang
+        bersama pengalaman serta pencapaian baru.
+
+      </p>
+
+
+      <a
+        href="#home"
+        class="btn btn-primary"
+      >
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+        Back to Top
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================================
+       FOOTER
+  =========================================================== -->
+
+  <footer>
+
+    © 2026
+
+    <strong>
+      Michelle.
+    </strong>
+
+    All Rights Reserved.
+
+    <br><br>
+
+    Built with
+
+    <i class="fa-solid fa-heart"></i>
+
+    and curiosity.
+
+  </footer>
+
+
+  <!-- ==========================================================
+       LIGHTBOX
+  =========================================================== -->
+
+  <div
+    class="lightbox"
+    id="lightbox"
+  >
+
+    <button
+      class="lightbox-close"
+      id="lightboxClose"
+      aria-label="Tutup gambar"
+    >
+
+      <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+
+    <img
+      src=""
+      alt="Preview Certificate"
+      id="lightboxImage"
+    >
+
+  </div>
+
+
+  <!-- ==========================================================
+       BACK TO TOP
+  =========================================================== -->
+
+  <button
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Kembali ke atas"
+  >
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+  </button>
+
+
+  <!-- ==========================================================
+       JAVASCRIPT
+  =========================================================== -->
+
+  <script>
+
+    /* ==========================================================
+       ELEMENT
+    =========================================================== */
+
+    const navbar =
+      document.getElementById("navbar");
+
+    const navMenu =
+      document.getElementById("navMenu");
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const scrollProgress =
+      document.getElementById("scrollProgress");
+
+    const backToTop =
+      document.getElementById("backToTop");
+
+    const cursorGlow =
+      document.getElementById("cursorGlow");
+
+    const navLinks =
+      document.querySelectorAll(".nav-link");
+
+
+    /* ==========================================================
+       MOBILE MENU
+    =========================================================== */
+
+    menuToggle.addEventListener(
+      "click",
+      () => {
+
+        navMenu.classList.toggle("active");
+
+        document.body.classList.toggle("menu-open");
+
+        const icon =
+          menuToggle.querySelector("i");
+
+        if (
+          navMenu.classList.contains("active")
+        ) {
+
+          icon.className =
+            "fa-solid fa-xmark";
+
+        } else {
+
+          icon.className =
+            "fa-solid fa-bars";
+
+        }
+
+      }
+    );
+
+
+    navLinks.forEach(
+      link => {
+
+        link.addEventListener(
+          "click",
+          () => {
+
+            navMenu.classList.remove("active");
+
+            document.body.classList.remove(
+              "menu-open"
+            );
+
+            menuToggle.querySelector("i").className =
+              "fa-solid fa-bars";
+
+          }
+        );
+
+      }
+    );
+
+
+    /* ==========================================================
+       SCROLL EFFECT
+    =========================================================== */
+
+    window.addEventListener(
+      "scroll",
+      () => {
+
+        const scrollTop =
+          window.scrollY;
+
+
+        /* NAVBAR */
+
+        if (
+          scrollTop > 40
+        ) {
+
+          navbar.classList.add("scrolled");
+
+        } else {
+
+          navbar.classList.remove("scrolled");
+
+        }
+
+
+        /* BACK TO TOP */
+
+        if (
+          scrollTop > 500
+        ) {
+
+          backToTop.classList.add("show");
+
+        } else {
+
+          backToTop.classList.remove("show");
+
+        }
+
+
+        /* SCROLL PROGRESS */
+
+        const documentHeight =
+          document.documentElement.scrollHeight -
+          window.innerHeight;
+
+
+        const progress =
+          documentHeight > 0
+
+            ? (
+                scrollTop /
+                documentHeight
+              ) * 100
+
+            : 0;
+
+
+        scrollProgress.style.width =
+          progress + "%";
+
+      }
+    );
+
+
+    /* ==========================================================
+       BACK TO TOP
+    =========================================================== */
+
+    backToTop.addEventListener(
+      "click",
+      () => {
+
+        window.scrollTo({
+
+          top: 0,
+
+          behavior: "smooth"
+
+        });
+
+      }
+    );
+
+
+    /* ==========================================================
+       REVEAL ANIMATION
+    =========================================================== */
+
+    const reveals =
+      document.querySelectorAll(".reveal");
+
+
+    const revealObserver =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(
+            entry => {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                entry.target
+                  .classList
+                  .add("active");
+
+              }
+
+            }
+          );
+
+        },
+
+        {
+          threshold: 0.12
+        }
+
+      );
+
+
+    reveals.forEach(
+      element => {
+
+        revealObserver.observe(element);
+
+      }
+    );
+
+
+    /* ==========================================================
+       ACTIVE NAV LINK
+    =========================================================== */
+
+    const sections =
+      document.querySelectorAll(
+        "section, main"
+      );
+
+
+    const sectionObserver =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(
+            entry => {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                const id =
+                  entry.target.id;
+
+
+                navLinks.forEach(
+                  link => {
+
+                    link.classList.remove(
+                      "active"
+                    );
+
+                  }
+                );
+
+
+                const activeLink =
+                  document.querySelector(
+                    `.nav-link[href="#${id}"]`
+                  );
+
+
+                if (
+                  activeLink
+                ) {
+
+                  activeLink.classList.add(
+                    "active"
+                  );
+
+                }
+
+              }
+
+            }
+          );
+
+        },
+
+        {
+          rootMargin:
+            "-40% 0px -50% 0px"
+        }
+
+      );
+
+
+    sections.forEach(
+      section => {
+
+        if (
+          section.id
+        ) {
+
+          sectionObserver.observe(section);
+
+        }
+
+      }
+    );
+
+
+    /* ==========================================================
+       TYPING EFFECT
+    =========================================================== */
+
+    const typingElement =
+      document.getElementById("typingText");
+
+
+    const typingWords = [
+
+      "Student",
+
+      "Runner",
+
+      "Futsal Enthusiast",
+
+      "Network Learner",
+
+      "Technology Explorer"
+
+    ];
+
+
+    let wordIndex = 0;
+
+    let charIndex = 0;
+
+    let deleting = false;
+
+
+    function typeEffect() {
+
+      const currentWord =
+        typingWords[wordIndex];
+
+
+      if (!deleting) {
+
+        typingElement.textContent =
+          currentWord.substring(
+            0,
+            charIndex + 1
+          );
+
+
+        charIndex++;
+
+
+        if (
+          charIndex ===
+          currentWord.length
+        ) {
+
+          deleting = true;
+
+          setTimeout(
+            typeEffect,
+            1300
+          );
+
+          return;
+
+        }
+
+      } else {
+
+        typingElement.textContent =
+          currentWord.substring(
+            0,
+            charIndex - 1
+          );
+
+
+        charIndex--;
+
+
+        if (
+          charIndex === 0
+        ) {
+
+          deleting = false;
+
+          wordIndex =
+            (
+              wordIndex + 1
+            ) %
+            typingWords.length;
+
+        }
+
+      }
+
+
+      setTimeout(
+
+        typeEffect,
+
+        deleting
+          ? 45
+          : 85
+
+      );
+
+    }
+
+
+    typeEffect();
+
+
+    /* ==========================================================
+       SKILL BAR
+    =========================================================== */
+
+    const skillSection =
+      document.getElementById("skills");
+
+
+    const skillObserver =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(
+            entry => {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                const skills =
+                  document.querySelectorAll(
+                    ".skill"
+                  );
+
+
+                skills.forEach(
+                  skill => {
+
+                    const progress =
+                      skill.dataset.progress;
+
+
+                    const progressBar =
+                      skill.querySelector(
+                        ".skill-progress"
+                      );
+
+
+                    progressBar.style.width =
+                      progress + "%";
+
+                  }
+                );
+
+
+                skillObserver.disconnect();
+
+              }
+
+            }
+          );
+
+        },
+
+        {
+          threshold: 0.25
+        }
+
+      );
+
+
+    skillObserver.observe(
+      skillSection
+    );
+
+
+    /* ==========================================================
+       CERTIFICATE LIGHTBOX
+    =========================================================== */
+
+    const certificateCards =
+      document.querySelectorAll(
+        ".certificate-clickable"
+      );
+
+
+    const lightbox =
+      document.getElementById(
+        "lightbox"
+      );
+
+
+    const lightboxImage =
+      document.getElementById(
+        "lightboxImage"
+      );
+
+
+    const lightboxClose =
+      document.getElementById(
+        "lightboxClose"
+      );
+
+
+    certificateCards.forEach(
+      card => {
+
+        card.addEventListener(
+          "click",
+          () => {
+
+            const image =
+              card.dataset.image;
+
+
+            lightboxImage.src =
+              image;
+
+
+            lightbox.classList.add(
+              "active"
+            );
+
+
+            document.body.style.overflow =
+              "hidden";
+
+          }
+        );
+
+      }
+    );
+
+
+    function closeLightbox() {
+
+      lightbox.classList.remove(
+        "active"
+      );
+
+      document.body.style.overflow =
+        "";
+
+    }
+
+
+    lightboxClose.addEventListener(
+      "click",
+      closeLightbox
+    );
+
+
+    lightbox.addEventListener(
+      "click",
+      event => {
+
+        if (
+          event.target === lightbox
+        ) {
+
+          closeLightbox();
+
+        }
+
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      event => {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeLightbox();
+
+        }
+
+      }
+    );
+
+
+    /* ==========================================================
+       CURSOR GLOW
+    =========================================================== */
+
+    document.addEventListener(
+      "mousemove",
+      event => {
+
+        cursorGlow.style.left =
+          event.clientX + "px";
+
+        cursorGlow.style.top =
+          event.clientY + "px";
+
+      }
+    );
+
+
+    /* ==========================================================
+       PROFILE CARD TILT
+    =========================================================== */
+
+    const profileCard =
+      document.querySelector(
+        ".profile-card"
+      );
+
+
+    if (
+      window.innerWidth > 800
+    ) {
+
+      profileCard.addEventListener(
+        "mousemove",
+        event => {
+
+          const rect =
+            profileCard.getBoundingClientRect();
+
+
+          const x =
+            event.clientX -
+            rect.left;
+
+
+          const y =
+            event.clientY -
+            rect.top;
+
+
+          const centerX =
+            rect.width / 2;
+
+
+          const centerY =
+            rect.height / 2;
+
+
+          const rotateX =
+            (
+              y -
+              centerY
+            ) / 25;
+
+
+          const rotateY =
+            (
+              centerX -
+              x
+            ) / 25;
+
+
+          profileCard.style.transform =
+            `
+              rotateX(${rotateX}deg)
+              rotateY(${rotateY}deg)
+              translateY(-6px)
+            `;
+
+        }
+      );
+
+
+      profileCard.addEventListener(
+        "mouseleave",
+        () => {
+
+          profileCard.style.transform =
+            "rotate(2.5deg)";
+
+        }
+      );
+
+    }
+
+
+    /* ==========================================================
+       WEATHER SYSTEM
+    =========================================================== */
+
+    const rainContainer =
+      document.getElementById(
+        "rain-container"
+      );
+
+
+    const leafContainer =
+      document.getElementById(
+        "leaf-container"
+      );
+
+
+    const lightningFlash =
+      document.getElementById(
+        "lightning-flash"
+      );
+
+
+    /* ==========================================================
+       CREATE RAIN
+    =========================================================== */
+
+    const rainAmount =
+      window.innerWidth < 600
+        ? 85
+        : 170;
+
+
+    for (
+      let i = 0;
+      i < rainAmount;
+      i++
+    ) {
+
+      const rain =
+        document.createElement(
+          "span"
+        );
+
+
+      rain.classList.add(
+        "raindrop"
+      );
+
+
+      rain.style.left =
+        Math.random() * 110 + "%";
+
+
+      rain.style.height =
+        15 +
+        Math.random() * 28 +
+        "px";
+
+
+      rain.style.animationDuration =
+        0.55 +
+        Math.random() * 0.8 +
+        "s";
+
+
+      rain.style.animationDelay =
+        Math.random() * 3 +
+        "s";
+
+
+      rain.style.opacity =
+        0.25 +
+        Math.random() * 0.55;
+
+
+      rainContainer.appendChild(
+        rain
+      );
+
+    }
+
+
+    /* ==========================================================
+       CREATE LEAVES
+    =========================================================== */
+
+    const leafAmount =
+      window.innerWidth < 600
+        ? 7
+        : 15;
+
+
+    for (
+      let i = 0;
+      i < leafAmount;
+      i++
+    ) {
+
+      const leaf =
+        document.createElement(
+          "span"
+        );
+
+
+      leaf.classList.add(
+        "leaf"
+      );
+
+
+      leaf.style.left =
+        Math.random() * 100 +
+        "%";
+
+
+      leaf.style.animationDuration =
+        7 +
+        Math.random() * 9 +
+        "s";
+
+
+      leaf.style.animationDelay =
+        Math.random() * 10 +
+        "s";
+
+
+      leaf.style.transform =
+        `scale(${0.6 + Math.random() * 0.7})`;
+
+
+      leafContainer.appendChild(
+        leaf
+      );
+
+    }
+
+
+    /* ==========================================================
+       LIGHTNING
+    =========================================================== */
+
+    function lightning() {
+
+      lightningFlash.classList.remove(
+        "active"
+      );
+
+
+      void lightningFlash.offsetWidth;
+
+
+      lightningFlash.classList.add(
+        "active"
+      );
+
+
+      setTimeout(
+        () => {
+
+          lightningFlash.classList.remove(
+            "active"
+          );
+
+        },
+        700
+      );
+
+    }
+
+
+    /* ==========================================================
+       RANDOM LIGHTNING
+    =========================================================== */
+
+    function scheduleLightning() {
+
+      const delay =
+        8000 +
+        Math.random() * 18000;
+
+
+      setTimeout(
+        () => {
+
+          lightning();
+
+          scheduleLightning();
+
+        },
+        delay
+      );
+
+    }
+
+
+    scheduleLightning();
+
+
+    /* ==========================================================
+       EXTRA LIGHTNING BURST
+       Kadang petir menyambar 2x
+    =========================================================== */
+
+    function lightningBurst() {
+
+      lightning();
+
+      setTimeout(
+        () => {
+
+          lightning();
+
+        },
+        180
+      );
+
+    }
+
+
+    /* ==========================================================
+       OPTIONAL STORM INTENSITY
+    =========================================================== */
+
+    let stormMode = false;
+
+
+    function activateStorm() {
+
+      if (stormMode) {
+        return;
+      }
+
+
+      stormMode = true;
+
+
+      document.body.style.background =
+        "radial-gradient(circle at 50% 10%, rgba(80,150,255,0.08), transparent 30%), var(--bg)";
+
+
+      setTimeout(
+        () => {
+
+          document.body.style.background = "";
+
+          stormMode = false;
+
+        },
+        1800
+      );
+
+    }
+
+
+    /* ==========================================================
+       CONNECT LIGHTNING + STORM
+    =========================================================== */
+
+    const originalLightning =
+      lightning;
+
+
+    function stormLightning() {
+
+      activateStorm();
+
+      originalLightning();
+
+    }
+
+
+    /* Replace random lightning with storm version */
+
+    function scheduleStormLightning() {
+
+      const delay =
+        10000 +
+        Math.random() * 20000;
+
+
+      setTimeout(
+        () => {
+
+          stormLightning();
+
+          scheduleStormLightning();
+
+        },
+        delay
+      );
+
+    }
+
+
+    /* ==========================================================
+       START STORM
+    =========================================================== */
+
+    scheduleStormLightning();
+
+
+    /* ==========================================================
+       PAGE LOAD
+    =========================================================== */
+
+    window.addEventListener(
+      "load",
+      () => {
+
+        document.body.classList.add(
+          "page-loaded"
+        );
+
+      }
+    );
+
+  </script>
+
+
+</body>
+
+</html>
